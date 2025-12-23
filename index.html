@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Tera | I'm Sorry</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:italic,wght@0,400;0,700&family=Lora:wght@400;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #080808;
+            color: #d9d9d9;
+            font-family: 'Lora', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Initial Overlay */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            transition: 1.5s ease;
+        }
+
+        #overlay h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+            letter-spacing: 3px;
+            animation: breathe 2s infinite;
+        }
+
+        /* Floating Petals Styling */
+        .petal {
+            position: fixed;
+            background: linear-gradient(to bottom right, #ffb7c5, #ff99aa);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        .heart-container {
+            max-width: 480px;
+            width: 90%;
+            padding: 40px 30px;
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 2.5s ease;
+            text-align: center;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .gold-text {
+            color: #d4af37;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .lyrics-section {
+            background: rgba(212, 175, 55, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            border-left: 2px solid #d4af37;
+            line-height: 1.6;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startEverything()">
+        <h2>Touch to Open My Heart</h2>
+        <p style="color: #444; font-size: 0.8rem; margin-top: 10px;">(Please turn your sound on)</p>
+    </div>
+
+    <audio id="mainTera" loop>
+        <source src="https://pagalfree.com/musics/128-Main%20Tera%20-%20Kalank%20128%20Kbps.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="heart-container" id="letter">
+        <div style="font-size: 0.7rem; letter-spacing: 4px; color: #666; margin-bottom: 10px;">A WEEK WITHOUT YOU</div>
+        <h1>To My Favorite Person,</h1>
+
+        <p>They say it takes a minute to find someone special, but this past week has taught me that a second is all it takes for the world to feel empty without you.</p>
+
+        <p>I realized my happiness isn't something I own—<span class="gold-text">it’s something you carry for me.</span> Without you, I’ve just been wandering.</p>
+
+        <div class="lyrics-section">
+            "Main tera, main tera, main tera... <br>
+            Musafir main bhatka, tu mera thikana."
+        </div>
+
+        <p style="font-style: italic; color: #e0b0ff;">
+            "I’m sorry for the mistake I made. But more than that, I’m sorry for letting a week go by where you didn't feel how much I love you."
+        </p>
+
+        <div style="margin-top: 30px; border-top: 1px solid rgba(212, 175, 55, 0.1); padding-top: 20px;">
+            <span class="gold-text">I am yours. Always.</span><br>
+            <small style="opacity: 0.5;">Please come back to me.</small>
+        </div>
+    </div>
+
+    <script>
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+
+        function startEverything() {
+            // Play Audio
+            document.getElementById("mainTera").play();
+
+            // Hide Overlay
+            document.getElementById("overlay").style.opacity = "0";
+            setTimeout(() => { document.getElementById("overlay").style.display = "none"; }, 1500);
+
+            // Show Letter
+            const letter = document.getElementById("letter");
+            letter.style.opacity = "1";
+            letter.style.transform = "translateY(0)";
+
+            // Start Petals
+            setInterval(createPetal, 300);
+        }
+    </script>
+
+</body>
+</html>
